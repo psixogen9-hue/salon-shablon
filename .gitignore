@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+
+# Local DB/files
+*.db
+webapp/uploads/
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temp
+.tmp-*/
+*.tmp
+
+# Local tunnel/debug binaries
+cloudflared.exe
+ngrok.exe
+
+# Runtime/log artifacts
+*.pid
+*.out

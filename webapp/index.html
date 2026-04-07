@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal Lashes | Панель управления</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">Crystal Lashes</span>
+            </div>
+            <nav class="nav">
+                <button class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Обзор</span>
+                </button>
+                <button class="nav-item" data-view="calendar">
+                    <span class="nav-icon">📅</span>
+                    <span>Календарь</span>
+                </button>
+                <button class="nav-item" data-view="appointments">
+                    <span class="nav-icon">📝</span>
+                    <span>Записи</span>
+                </button>
+                <button class="nav-item" data-view="services">
+                    <span class="nav-icon">💎</span>
+                    <span>Услуги</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="studio-info">
+                    <p>🕐 10:00 - 20:00</p>
+                    <p>📞 +7 (999) 888-77-66</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="page-title">Панель управления</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="refreshBtn">
+                        <span>🔄</span> Обновить
+                    </button>
+                    <button class="btn btn-primary" id="addDayBtn">
+                        <span>+</span> Добавить день
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section class="view active" id="dashboardView">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalDays">-</div>
+                            <div class="stat-label">Рабочих дней</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalAppointments">-</div>
+                            <div class="stat-label">Всего записей</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="availableSlots">-</div>
+                            <div class="stat-label">Свободных слотов</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="estimatedRevenue">-</div>
+                            <div class="stat-label">Прогноз дохода</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Ближайшие записи</h3>
+                            <button class="btn-text" data-view="appointments">Все записи →</button>
+                        </div>
+                        <div class="appointments-list" id="recentAppointments">
+                            <div class="empty-state">Загрузка...</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Свободные слоты</h3>
+                            <button class="btn-text" data-view="calendar">Календарь →</button>
+                        </div>
+                        <div class="slots-list" id="availableSlotsList">
+                            <div class="empty-state">Загрузка...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar View -->
+            <section class="view" id="calendarView">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Управление расписанием</h3>
+                        <div class="date-filter">
+                            <input type="date" id="filterDate" class="input">
+                            <button class="btn btn-secondary" id="showAllDays">Все дни</button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <div class="empty-state">Выберите дату для просмотра</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appointments View -->
+            <section class="view" id="appointmentsView">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Все записи</h3>
+                        <div class="filter-group">
+                            <select id="appointmentFilter" class="select">
+                                <option value="all">Все записи</option>
+                                <option value="future">Будущие</option>
+                                <option value="today">Сегодня</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="appointmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Дата</th>
+                                    <th>Время</th>
+                                    <th>Клиент</th>
+                                    <th>Телефон</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="5" class="empty-cell">Загрузка...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services View -->
+            <section class="view" id="servicesView">
+                <div class="services-grid" id="servicesGrid">
+                    <!-- Services will be loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal: Add Working Day -->
+    <div class="modal" id="addDayModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить рабочий день</h3>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="label">Выберите дату</label>
+                    <input type="date" id="newDayDate" class="input">
+                </div>
+                <div class="form-group">
+                    <label class="label">Временные слоты</label>
+                    <div class="slots-selector" id="slotsSelector">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-cancel">Отмена</button>
+                <button class="btn btn-primary" id="saveDayBtn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Day Details -->
+    <div class="modal" id="dayDetailsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="dayDetailsTitle">Детали дня</h3>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="day-slots" id="daySlots">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="closeDayBtn">Закрыть день</button>
+                <button class="btn btn-secondary modal-cancel">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

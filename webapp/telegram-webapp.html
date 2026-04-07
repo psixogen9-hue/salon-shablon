@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Crystal Lashes - Admin</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: var(--tg-theme-bg-color, #ffffff);
+            --text-color: var(--tg-theme-text-color, #1a1a1a);
+            --hint-color: var(--tg-theme-hint-color, #999999);
+            --link-color: var(--tg-theme-link-color, #d4a5a5);
+            --button-color: var(--tg-theme-button-color, #d4a5a5);
+            --button-text-color: var(--tg-theme-button-text-color, #ffffff);
+            --secondary-bg: var(--tg-theme-secondary-bg-color, #f5f5f5);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            padding-bottom: 20px;
+        }
+
+        /* Header */
+        .header {
+            padding: 16px;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c08080 100%);
+            color: white;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .stat-card {
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--button-color);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--hint-color);
+            margin-top: 4px;
+        }
+
+        /* Section */
+        .section {
+            padding: 0 16px;
+            margin-top: 24px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: var(--button-color);
+            color: var(--button-text-color);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-bg);
+            color: var(--text-color);
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        /* List Items */
+        .list {
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .list-item {
+            padding: 16px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item-info {
+            flex: 1;
+        }
+
+        .list-item-title {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .list-item-subtitle {
+            font-size: 13px;
+            color: var(--hint-color);
+            margin-top: 2px;
+        }
+
+        .list-item-action {
+            color: var(--button-color);
+            font-size: 20px;
+            padding: 8px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--hint-color);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 10px;
+            font-size: 15px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--button-color);
+        }
+
+        /* Slots Grid */
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .slot-item {
+            padding: 12px;
+            text-align: center;
+            background: var(--secondary-bg);
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .slot-item.selected {
+            background: var(--button-color);
+            color: var(--button-text-color);
+            border-color: var(--button-color);
+        }
+
+        .slot-item.booked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            padding: 0 16px;
+            margin-top: 16px;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border: none;
+            background: var(--secondary-bg);
+            color: var(--text-color);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .nav-tab.active {
+            background: var(--button-color);
+            color: var(--button-text-color);
+        }
+
+        /* Content Views */
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .quick-action {
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-action:active {
+            transform: scale(0.98);
+        }
+
+        .quick-action-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .quick-action-label {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Status Badge */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #86c5a0;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #e8c686;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">✨ Crystal Lashes</div>
+        <div class="header-subtitle">Панель управления</div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-view="dashboard">📊 Обзор</button>
+        <button class="nav-tab" data-view="days">📅 Дни</button>
+        <button class="nav-tab" data-view="bookings">📝 Записи</button>
+    </div>
+
+    <!-- Dashboard View -->
+    <div class="view active" id="dashboardView">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value" id="statDays">-</div>
+                <div class="stat-label">Рабочих дней</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statBookings">-</div>
+                <div class="stat-label">Записей</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statFree">-</div>
+                <div class="stat-label">Свободно</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statRevenue">-</div>
+                <div class="stat-label">Доход</div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="quick-action" onclick="showAddDay()">
+                <div class="quick-action-icon">📅</div>
+                <div class="quick-action-label">Добавить день</div>
+            </div>
+            <div class="quick-action" onclick="loadBookings()">
+                <div class="quick-action-icon">📝</div>
+                <div class="quick-action-label">Все записи</div>
+            </div>
+            <div class="quick-action" onclick="showWorkingHours()">
+                <div class="quick-action-icon">⏰</div>
+                <div class="quick-action-label">Часы работы</div>
+            </div>
+            <div class="quick-action" onclick="closeWebApp()">
+                <div class="quick-action-icon">✅</div>
+                <div class="quick-action-label">Готово</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>Ближайшие записи</span>
+                <span style="color: var(--hint-color); font-size: 13px; font-weight: normal;">сегодня</span>
+            </div>
+            <div class="list" id="recentBookings">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📝</div>
+                    <div>Нет записей</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Days View -->
+    <div class="view" id="daysView">
+        <div class="section">
+            <button class="btn btn-primary" onclick="showAddDay()">
+                <span>📅</span> Добавить рабочий день
+            </button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Активные дни</div>
+            <div class="list" id="daysList">
+                <div class="empty-state">Загрузка...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookings View -->
+    <div class="view" id="bookingsView">
+        <div class="section">
+            <div class="section-title">Все записи</div>
+            <div class="list" id="bookingsList">
+                <div class="empty-state">Загрузка...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Day Modal (inline) -->
+    <div class="view" id="addDayView">
+        <div class="section">
+            <div class="section-title">
+                <span>Добавить день</span>
+                <span class="list-item-action" onclick="showView('dashboard')">✕</span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Выберите дату</label>
+                <input type="date" class="form-input" id="newDayDate">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Временные слоты (нажмите чтобы выбрать)</label>
+                <div class="slots-grid" id="slotsSelector">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="saveDay()">
+                <span>✓</span> Сохранить
+            </button>
+            <button class="btn btn-secondary" onclick="showView('dashboard')">
+                Отмена
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Telegram Web App
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+
+        // Set theme colors
+        document.documentElement.style.setProperty('--tg-theme-bg-color', tg.themeParams.bg_color || '#ffffff');
+        document.documentElement.style.setProperty('--tg-theme-text-color', tg.themeParams.text_color || '#1a1a1a');
+        document.documentElement.style.setProperty('--tg-theme-hint-color', tg.themeParams.hint_color || '#999999');
+        document.documentElement.style.setProperty('--tg-theme-button-color', tg.themeParams.button_color || '#d4a5a5');
+        document.documentElement.style.setProperty('--tg-theme-button-text-color', tg.themeParams.button_text_color || '#ffffff');
+        document.documentElement.style.setProperty('--tg-theme-secondary-bg-color', tg.themeParams.secondary_bg_color || '#f5f5f5');
+
+        // State
+        const state = {
+            workingDays: [],
+            bookings: [],
+            selectedSlots: new Set()
+        };
+
+        // Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const view = tab.dataset.view;
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                showView(view + 'View');
+
+                if (view === 'days') loadDays();
+                if (view === 'bookings') loadBookings();
+            });
+        });
+
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+
+            if (viewId === 'dashboardView') {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-view="dashboard"]').classList.add('active');
+            }
+        }
+
+        // Load data from bot
+        function loadData() {
+            // Get data from initData or use empty arrays
+            try {
+                const initData = tg.initDataUnsafe;
+                if (initData && initData.web_app_data) {
+                    const data = JSON.parse(initData.web_app_data.data);
+                    state.workingDays = data.workingDays || [];
+                    state.bookings = data.bookings || [];
+                }
+            } catch (e) {
+                console.log('Using default data');
+            }
+
+            // Load from localStorage as cache
+            const cached = localStorage.getItem('appData');
+            if (cached) {
+                const data = JSON.parse(cached);
+                state.workingDays = data.workingDays || state.workingDays;
+                state.bookings = data.bookings || state.bookings;
+            }
+
+            updateStats();
+            renderRecentBookings();
+        }
+
+        // Save data
+        function saveData() {
+            localStorage.setItem('appData', JSON.stringify({
+                workingDays: state.workingDays,
+                bookings: state.bookings
+            }));
+        }
+
+        // Update statistics
+        function updateStats() {
+            const days = state.workingDays.length;
+            const bookings = state.bookings.length;
+            const free = state.workingDays.reduce((sum, d) => sum + (d.freeSlots || 0), 0);
+            const revenue = bookings * 2000;
+
+            animateValue('statDays', days);
+            animateValue('statBookings', bookings);
+            animateValue('statFree', free);
+            document.getElementById('statRevenue').textContent = '₽' + (revenue / 1000).toFixed(1) + 'k';
+        }
+
+        function animateValue(id, value) {
+            const el = document.getElementById(id);
+            el.textContent = value;
+            el.style.transform = 'scale(1.2)';
+            setTimeout(() => el.style.transform = 'scale(1)', 200);
+        }
+
+        // Render recent bookings
+        function renderRecentBookings() {
+            const container = document.getElementById('recentBookings');
+            const today = new Date().toISOString().split('T')[0];
+            const todayBookings = state.bookings.filter(b => b.date === today);
+
+            if (todayBookings.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <div>Нет записей на сегодня</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = todayBookings.map(b => `
+                <div class="list-item">
+                    <div class="list-item-info">
+                        <div class="list-item-title">${b.clientName || 'Клиент'}</div>
+                        <div class="list-item-subtitle">${b.time || '00:00'} • ${b.clientPhone || '-'}</div>
+                    </div>
+                    <span class="badge badge-success">✓</span>
+                </div>
+            `).join('');
+        }
+
+        // Show add day view
+        function showAddDay() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('newDayDate').value = tomorrow.toISOString().split('T')[0];
+
+            // Generate time slots
+            const selector = document.getElementById('slotsSelector');
+            selector.innerHTML = '';
+            state.selectedSlots.clear();
+
+            for (let hour = 10; hour < 20; hour++) {
+                const time = `${hour.toString().padStart(2, '0')}:00`;
+                const div = document.createElement('div');
+                div.className = 'slot-item selected';
+                div.textContent = time;
+                div.dataset.time = time;
+                div.onclick = () => toggleSlot(div, time);
+                selector.appendChild(div);
+                state.selectedSlots.add(time);
+            }
+
+            showView('addDayView');
+        }
+
+        function toggleSlot(el, time) {
+            if (state.selectedSlots.has(time)) {
+                state.selectedSlots.delete(time);
+                el.classList.remove('selected');
+            } else {
+                state.selectedSlots.add(time);
+                el.classList.add('selected');
+            }
+        }
+
+        // Save day
+        function saveDay() {
+            const date = document.getElementById('newDayDate').value;
+            if (!date) {
+                tg.showAlert('Выберите дату');
+                return;
+            }
+
+            if (state.selectedSlots.size === 0) {
+                tg.showAlert('Выберите хотя бы один слот');
+                return;
+            }
+
+            const day = {
+                id: Date.now(),
+                date: date,
+                freeSlots: state.selectedSlots.size
+            };
+
+            state.workingDays.push(day);
+            state.workingDays.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            saveData();
+            updateStats();
+
+            tg.showAlert('✅ Рабочий день добавлен!');
+            showView('dashboardView');
+
+            // Send data back to bot
+            tg.sendData(JSON.stringify({
+                action: 'addDay',
+                date: date,
+                slots: Array.from(state.selectedSlots)
+            }));
+        }
+
+        // Load days
+        function loadDays() {
+            const container = document.getElementById('daysList');
+
+            if (state.workingDays.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📅</div>
+                        <div>Нет рабочих дней</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.workingDays.map(d => {
+                const date = new Date(d.date);
+                const dateStr = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+                const weekday = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'][date.getDay()];
+
+                return `
+                    <div class="list-item" onclick="showDayDetails('${d.date}')">
+                        <div class="list-item-info">
+                            <div class="list-item-title">${dateStr} (${weekday})</div>
+                            <div class="list-item-subtitle">${d.freeSlots || 0} свободных слотов</div>
+                        </div>
+                        <div class="list-item-action">›</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load bookings
+        function loadBookings() {
+            const container = document.getElementById('bookingsList');
+
+            if (state.bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <div>Нет записей</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const sorted = [...state.bookings].sort((a, b) =>
+                new Date(a.date + ' ' + a.time) - new Date(b.date + ' ' + b.time)
+            );
+
+            container.innerHTML = sorted.map(b => {
+                const date = new Date(b.date);
+                const dateStr = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+
+                return `
+                    <div class="list-item">
+                        <div class="list-item-info">
+                            <div class="list-item-title">${b.clientName || 'Клиент'}</div>
+                            <div class="list-item-subtitle">${dateStr} • ${b.time || '00:00'}</div>
+                        </div>
+                        <span class="badge badge-success">✓</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Show working hours
+        function showWorkingHours() {
+            tg.showAlert('⏰ Часы работы:\n10:00 - 20:00\n\nСлоты создаются автоматически с интервалом 1 час');
+        }
+
+        // Close WebApp
+        function closeWebApp() {
+            tg.close();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+
+            // Notify bot that WebApp is ready
+            if (tg.MainButton) {
+                tg.MainButton.setText('✅ Готово');
+                tg.MainButton.onClick(() => tg.close());
+            }
+        });
+
+        // Handle back button
+        tg.BackButton.onClick(() => {
+            if (document.getElementById('addDayView').classList.contains('active')) {
+                showView('dashboardView');
+            } else {
+                tg.close();
+            }
+        });
+    </script>
+</body>
+</html>
