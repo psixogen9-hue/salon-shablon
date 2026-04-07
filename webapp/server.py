@@ -24,15 +24,15 @@ if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
 import config
 EXTERNAL_ASSETS = [
-    r"C:\Users\kiril\.cursor\projects\c-Users-kiril-manicure-bot\assets\c__Users_kiril_AppData_Roaming_Cursor_User_workspaceStorage_eb1ae0b6aaef154c7f986ec45a123760_images_________-cbeede38-9dc7-41a0-ad0a-62cb8d8e1f9a.png",
-    r"C:\Users\kiril\.cursor\projects\c-Users-kiril-manicure-bot\assets\c__Users_kiril_AppData_Roaming_Cursor_User_workspaceStorage_eb1ae0b6aaef154c7f986ec45a123760_images_3_______-2676e791-0ee2-48df-93ea-7a192e56e505.png",
-    r"C:\Users\kiril\.cursor\projects\c-Users-kiril-manicure-bot\assets\c__Users_kiril_AppData_Roaming_Cursor_User_workspaceStorage_eb1ae0b6aaef154c7f986ec45a123760_images_____________________-625d7bd1-742f-4acc-80b3-903ed6b6822d.png",
-    r"C:\Users\kiril\.cursor\projects\c-Users-kiril-manicure-bot\assets\c__Users_kiril_AppData_Roaming_Cursor_User_workspaceStorage_eb1ae0b6aaef154c7f986ec45a123760_images_________________________-ca79c751-9a2e-4710-b7c0-24e46df1cf18.png",
-    r"C:\Users\kiril\.cursor\projects\c-Users-kiril-manicure-bot\assets\c__Users_kiril_AppData_Roaming_Cursor_User_workspaceStorage_eb1ae0b6aaef154c7f986ec45a123760_images_2_______-9361c9e7-efa9-4c46-9fd6-96afcf7a1383.png",
-    r"C:\Users\kiril\.cursor\projects\c-Users-kiril-manicure-bot\assets\c__Users_kiril_AppData_Roaming_Cursor_User_workspaceStorage_eb1ae0b6aaef154c7f986ec45a123760_images______________-805f35eb-9634-4836-8887-a75c9a74f838.png",
-    r"C:\Users\kiril\.cursor\projects\c-Users-kiril-manicure-bot\assets\c__Users_kiril_AppData_Roaming_Cursor_User_workspaceStorage_eb1ae0b6aaef154c7f986ec45a123760_images______-0ce3cec5-ce09-42a2-9f85-f7e079426f4c.png",
-    r"C:\Users\kiril\.cursor\projects\c-Users-kiril-manicure-bot\assets\c__Users_kiril_AppData_Roaming_Cursor_User_workspaceStorage_eb1ae0b6aaef154c7f986ec45a123760_images_94135b620d063c99bfa41ff8cc4b6b78-c7d6b8a4-082e-41cc-9ce7-ddba89c4fe58.png",
-    r"C:\Users\kiril\.cursor\projects\c-Users-kiril-manicure-bot\assets\c__Users_kiril_AppData_Roaming_Cursor_User_workspaceStorage_eb1ae0b6aaef154c7f986ec45a123760_images_00a86498792cba1804f29f104b47ef95-bb70ddce-fd89-4e70-a14e-699a886190a0.png",
+    os.path.join(ROOT_DIR, "webapp", "assets", "products", "0.png"),
+    os.path.join(ROOT_DIR, "webapp", "assets", "products", "1.png"),
+    os.path.join(ROOT_DIR, "webapp", "assets", "products", "2.png"),
+    os.path.join(ROOT_DIR, "webapp", "assets", "products", "3.png"),
+    os.path.join(ROOT_DIR, "webapp", "assets", "products", "4.png"),
+    os.path.join(ROOT_DIR, "webapp", "assets", "products", "5.png"),
+    os.path.join(ROOT_DIR, "webapp", "assets", "products", "6.png"),
+    os.path.join(ROOT_DIR, "webapp", "assets", "products", "7.png"),
+    os.path.join(ROOT_DIR, "webapp", "assets", "products", "8.png"),
 ]
 
 
